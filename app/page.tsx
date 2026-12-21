@@ -3,22 +3,24 @@ import RaceCategories from "./components/RaceCategories";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen overflow-x-hidden bg-white text-gray-900">
 
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
 
-          <div>
-            <h1 className="text-xl font-extrabold tracking-wide text-blue-800">
+          {/* Logo */}
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-wide text-blue-800 sm:text-xl">
               SIVAKASI MARATHON
             </h1>
-            <p className="text-xs font-semibold tracking-widest text-gray-500">
+            <p className="text-[9px] font-semibold tracking-wider text-gray-500 sm:text-xs sm:tracking-widest">
               YMCA & CSI ST. PETER'S CHURCH
             </p>
           </div>
 
-          <div className="hidden items-center gap-7 font-medium md:flex">
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-5 font-medium lg:flex">
             <a href="#home" className="hover:text-blue-700">Home</a>
             <a href="#about" className="hover:text-blue-700">About</a>
             <a href="#categories" className="hover:text-blue-700">Categories</a>
@@ -31,74 +33,140 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
-  <a
-    href="/school-admin/login"
-    className="hidden rounded-full border-2 border-blue-700 px-5 py-2.5 font-bold text-blue-800 transition hover:bg-blue-50 sm:inline-block"
-  >
-    School Registration
-  </a>
+          {/* Desktop Buttons */}
+          <div className="hidden items-center gap-3 sm:flex">
+            <a
+              href="/school-admin/login"
+              className="rounded-full border-2 border-blue-700 px-3 py-2 text-sm font-bold text-blue-800 transition hover:bg-blue-50"
+            >
+              School Registration
+            </a>
 
-  <a
-    href="/register"
-    className="rounded-full bg-orange-500 px-5 py-2.5 font-bold text-white shadow hover:bg-orange-600"
-  >
-    Register Now
-  </a>
-</div>
+            <a
+              href="/register"
+              className="rounded-full bg-orange-500 px-4 py-2.5 text-sm font-bold text-white shadow transition hover:bg-orange-600"
+            >
+              Register Now
+            </a>
+          </div>
+
+          {/* Mobile Navigation */}
+          <details className="relative sm:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-center rounded-lg border-2 border-blue-700 px-3 py-2 text-xl font-bold text-blue-800 hover:bg-blue-50">
+              ☰
+            </summary>
+
+            <div className="absolute right-0 top-12 z-50 w-64 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
+              <div className="flex flex-col gap-4 font-semibold text-gray-800">
+
+                <a href="#home" className="hover:text-blue-700">
+                  Home
+                </a>
+
+                <a href="#about" className="hover:text-blue-700">
+                  About
+                </a>
+
+                <a href="#categories" className="hover:text-blue-700">
+                  Categories
+                </a>
+
+                <a href="#venue" className="hover:text-blue-700">
+                  Venue
+                </a>
+
+                <a href="/admin/dashboard" className="hover:text-blue-700">
+                  Admin
+                </a>
+
+                <hr />
+
+                <a
+                  href="/school-admin/login"
+                  className="rounded-lg border-2 border-blue-700 px-4 py-3 text-center text-blue-800 hover:bg-blue-50"
+                >
+                  School Registration
+                </a>
+
+                <a
+                  href="/register"
+                  className="rounded-lg bg-orange-500 px-4 py-3 text-center text-white hover:bg-orange-600"
+                >
+                  Register Now
+                </a>
+
+              </div>
+            </div>
+          </details>
+
+          {/* Register Button for small screens */}
+          <a
+            href="/register"
+            className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white shadow hover:bg-orange-600 sm:hidden"
+          >
+            Register
+          </a>
+
         </div>
       </nav>
 
       {/* Hero Section */}
       <section
         id="home"
-        className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700 px-6 py-24 text-white"
+        className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700 px-4 py-16 text-white sm:px-6 sm:py-24"
       >
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
         <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl text-center">
 
-          <p className="mb-5 inline-block rounded-full border border-white/30 bg-white/10 px-5 py-2 text-sm font-semibold tracking-widest">
+          <p className="mb-5 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-widest sm:px-5 sm:text-sm">
             YMCA, SIVAKASI & CSI ST. PETER'S CHURCH
           </p>
 
-          <h2 className="text-5xl font-black leading-tight tracking-tight md:text-7xl">
+          <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-7xl">
             MARATHON
             <span className="mt-2 block text-orange-400">2027</span>
           </h2>
 
-          <p className="mt-6 text-xl font-semibold md:text-3xl">
+          <p className="mt-6 text-xl font-semibold sm:text-2xl md:text-3xl">
             Run for Fitness. Run for Life.
           </p>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-blue-100 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base md:text-lg">
             Come together, challenge yourself and celebrate the spirit of
             fitness at the Sivakasi Marathon 2027.
           </p>
 
+          {/* Event Details */}
           <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
               <p className="text-sm text-blue-100">EVENT DATE</p>
-              <p className="mt-2 text-xl font-bold">09 January 2027</p>
+              <p className="mt-2 text-lg font-bold sm:text-xl">
+                09 January 2027
+              </p>
             </div>
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
               <p className="text-sm text-blue-100">REPORTING TIME</p>
-              <p className="mt-2 text-xl font-bold">5:30 AM</p>
+              <p className="mt-2 text-lg font-bold sm:text-xl">
+                5:30 AM
+              </p>
             </div>
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
               <p className="text-sm text-blue-100">LOCATION</p>
-              <p className="mt-2 text-xl font-bold">Satchiyapuram</p>
+              <p className="mt-2 text-lg font-bold sm:text-xl">
+                Satchiyapuram
+              </p>
             </div>
 
           </div>
 
           <a
             href="/register"
-            className="mt-10 inline-block rounded-full bg-orange-500 px-10 py-4 text-lg font-extrabold text-white shadow-xl transition hover:scale-105 hover:bg-orange-600"
+            className="mt-10 inline-block rounded-full bg-orange-500 px-8 py-4 text-base font-extrabold text-white shadow-xl transition hover:scale-105 hover:bg-orange-600 sm:px-10 sm:text-lg"
           >
             JOIN THE MARATHON →
           </a>
@@ -107,15 +175,15 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="px-6 py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+      <section id="about" className="px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-12">
 
           <div>
             <p className="font-bold uppercase tracking-widest text-orange-500">
               About the Event
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
               Every Step Makes You Stronger!
             </h2>
 
@@ -141,7 +209,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-gradient-to-br from-orange-100 to-blue-100 p-10 text-center">
+          <div className="rounded-3xl bg-gradient-to-br from-orange-100 to-blue-100 p-8 text-center sm:p-10">
             <div className="text-7xl">🏃‍♂️</div>
 
             <h3 className="mt-6 text-2xl font-extrabold text-blue-900">
@@ -157,7 +225,7 @@ export default function Home() {
       </section>
 
       {/* Categories - Loaded from Neon Database */}
-      <section id="categories" className="bg-gray-50 px-6 py-20">
+      <section id="categories" className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-12 text-center">
@@ -165,7 +233,7 @@ export default function Home() {
               Find Your Challenge
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
               Race Categories
             </h2>
 
@@ -180,18 +248,18 @@ export default function Home() {
       </section>
 
       {/* Venue Section */}
-      <section id="venue" className="px-6 py-20">
+      <section id="venue" className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-5xl text-center">
 
           <p className="font-bold uppercase tracking-widest text-orange-500">
             Event Venue
           </p>
 
-          <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             Join Us at Satchiyapuram
           </h2>
 
-          <div className="mt-8 rounded-3xl border bg-white p-8 shadow-sm">
+          <div className="mt-8 rounded-3xl border bg-white p-5 shadow-sm sm:p-8">
 
             <div className="text-5xl">📍</div>
 
@@ -203,7 +271,7 @@ export default function Home() {
               Satchiyapuram, Sivakasi
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
 
               <span className="rounded-full bg-blue-50 px-5 py-3 text-blue-800">
                 09 January 2027
@@ -220,9 +288,9 @@ export default function Home() {
       </section>
 
       {/* Registration Call to Action */}
-      <section className="bg-blue-950 px-6 py-16 text-center text-white">
+      <section className="bg-blue-950 px-4 py-14 text-center text-white sm:px-6 sm:py-16">
 
-        <h2 className="text-3xl font-extrabold md:text-4xl">
+        <h2 className="text-3xl font-extrabold sm:text-4xl">
           Are You Ready to Run?
         </h2>
 
@@ -232,7 +300,7 @@ export default function Home() {
 
         <a
           href="/register"
-          className="mt-8 inline-block rounded-full bg-orange-500 px-10 py-4 font-extrabold text-white hover:bg-orange-600"
+          className="mt-8 inline-block rounded-full bg-orange-500 px-8 py-4 font-extrabold text-white hover:bg-orange-600 sm:px-10"
         >
           REGISTER NOW →
         </a>
@@ -240,7 +308,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-950 px-6 py-10 text-center text-gray-300">
+      <footer className="bg-gray-950 px-4 py-10 text-center text-gray-300 sm:px-6">
 
         <h3 className="text-xl font-bold text-white">
           SIVAKASI MARATHON 2027
@@ -251,33 +319,21 @@ export default function Home() {
         </p>
 
         {/* Administration Links */}
-        <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm">
+        <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm sm:gap-6">
 
-          <a
-            href="/admin/dashboard"
-            className="hover:text-orange-400"
-          >
+          <a href="/admin/dashboard" className="hover:text-orange-400">
             Main Admin Dashboard
           </a>
 
-          <a
-            href="/school-admin/upload"
-            className="hover:text-orange-400"
-          >
+          <a href="/school-admin/upload" className="hover:text-orange-400">
             School Admin - Upload
           </a>
 
-          <a
-            href="/school-admin/students"
-            className="hover:text-orange-400"
-          >
+          <a href="/school-admin/students" className="hover:text-orange-400">
             Registered Students
           </a>
 
-          <a
-            href="/school-admin/manage-schools"
-            className="hover:text-orange-400"
-          >
+          <a href="/school-admin/manage-schools" className="hover:text-orange-400">
             School Management
           </a>
 

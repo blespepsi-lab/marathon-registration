@@ -5,19 +5,19 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white text-gray-900">
 
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
+      {/* Responsive Navigation */}
+      <nav className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4">
 
-          {/* Logo */}
-          <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-wide text-blue-800 sm:text-xl">
+          {/* Logo and Event Name */}
+          <a href="#home" className="min-w-0 flex-1">
+            <h1 className="truncate text-base font-extrabold tracking-wide text-blue-800 sm:text-xl">
               SIVAKASI MARATHON
             </h1>
-            <p className="text-[9px] font-semibold tracking-wider text-gray-500 sm:text-xs sm:tracking-widest">
+            <p className="text-[9px] font-semibold tracking-wide text-gray-500 sm:text-xs sm:tracking-widest">
               YMCA & CSI ST. PETER'S CHURCH
             </p>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-5 font-medium lg:flex">
@@ -25,16 +25,13 @@ export default function Home() {
             <a href="#about" className="hover:text-blue-700">About</a>
             <a href="#categories" className="hover:text-blue-700">Categories</a>
             <a href="#venue" className="hover:text-blue-700">Venue</a>
-            <a
-              href="/admin/dashboard"
-              className="text-gray-500 hover:text-blue-700"
-            >
+            <a href="/admin/dashboard" className="text-gray-500 hover:text-blue-700">
               Admin
             </a>
           </div>
 
-          {/* Desktop Buttons */}
-          <div className="hidden items-center gap-3 sm:flex">
+          {/* Desktop Registration Buttons */}
+          <div className="hidden items-center gap-3 lg:flex">
             <a
               href="/school-admin/login"
               className="rounded-full border-2 border-blue-700 px-3 py-2 text-sm font-bold text-blue-800 transition hover:bg-blue-50"
@@ -50,63 +47,69 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Mobile Navigation */}
-          <details className="relative sm:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-center rounded-lg border-2 border-blue-700 px-3 py-2 text-xl font-bold text-blue-800 hover:bg-blue-50">
-              ☰
-            </summary>
+          {/* Mobile and Tablet Navigation */}
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
 
-            <div className="absolute right-0 top-12 z-50 w-64 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
-              <div className="flex flex-col gap-4 font-semibold text-gray-800">
+            <a
+              href="/register"
+              className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white shadow hover:bg-orange-600 sm:px-4 sm:text-sm"
+            >
+              Register
+            </a>
 
-                <a href="#home" className="hover:text-blue-700">
-                  Home
-                </a>
+            <details className="group relative">
+              <summary
+                aria-label="Toggle navigation menu"
+                className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border-2 border-blue-700 text-2xl font-bold leading-none text-blue-800 hover:bg-blue-50 [&::-webkit-details-marker]:hidden"
+              >
+                <span className="group-open:hidden">☰</span>
+                <span className="hidden group-open:inline">×</span>
+              </summary>
 
-                <a href="#about" className="hover:text-blue-700">
-                  About
-                </a>
+              <div className="absolute right-0 top-12 z-[60] w-[min(85vw,320px)] rounded-xl border border-gray-200 bg-white p-5 shadow-2xl">
+                <div className="flex flex-col gap-3 font-semibold text-gray-800">
 
-                <a href="#categories" className="hover:text-blue-700">
-                  Categories
-                </a>
+                  <a href="#home" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                    Home
+                  </a>
 
-                <a href="#venue" className="hover:text-blue-700">
-                  Venue
-                </a>
+                  <a href="#about" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                    About
+                  </a>
 
-                <a href="/admin/dashboard" className="hover:text-blue-700">
-                  Admin
-                </a>
+                  <a href="#categories" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                    Categories
+                  </a>
 
-                <hr />
+                  <a href="#venue" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                    Venue
+                  </a>
 
-                <a
-                  href="/school-admin/login"
-                  className="rounded-lg border-2 border-blue-700 px-4 py-3 text-center text-blue-800 hover:bg-blue-50"
-                >
-                  School Registration
-                </a>
+                  <a href="/admin/dashboard" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                    Admin
+                  </a>
 
-                <a
-                  href="/register"
-                  className="rounded-lg bg-orange-500 px-4 py-3 text-center text-white hover:bg-orange-600"
-                >
-                  Register Now
-                </a>
+                  <hr />
 
+                  <a
+                    href="/school-admin/login"
+                    className="rounded-lg border-2 border-blue-700 px-4 py-3 text-center text-blue-800 hover:bg-blue-50"
+                  >
+                    School Registration
+                  </a>
+
+                  <a
+                    href="/register"
+                    className="rounded-lg bg-orange-500 px-4 py-3 text-center text-white hover:bg-orange-600"
+                  >
+                    Register Now
+                  </a>
+
+                </div>
               </div>
-            </div>
-          </details>
+            </details>
 
-          {/* Register Button for small screens */}
-          <a
-            href="/register"
-            className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white shadow hover:bg-orange-600 sm:hidden"
-          >
-            Register
-          </a>
-
+          </div>
         </div>
       </nav>
 
@@ -200,9 +203,7 @@ export default function Home() {
             </p>
 
             <div className="mt-7 rounded-xl border-l-4 border-orange-500 bg-orange-50 p-5">
-              <p className="font-bold text-gray-900">
-                Eligibility
-              </p>
+              <p className="font-bold text-gray-900">Eligibility</p>
               <p className="mt-1 text-gray-600">
                 Participants from Sivakasi only.
               </p>

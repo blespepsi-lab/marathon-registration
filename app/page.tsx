@@ -14,18 +14,29 @@ export default function Home() {
             <h1 className="truncate text-base font-extrabold tracking-wide text-blue-800 sm:text-xl">
               SIVAKASI MARATHON
             </h1>
-            <p className="text-[9px] font-semibold tracking-wide text-gray-500 sm:text-xs sm:tracking-widest">
+            <p className="truncate text-[9px] font-semibold tracking-wide text-gray-500 sm:text-xs sm:tracking-widest">
               YMCA & CSI ST. PETER'S CHURCH
             </p>
           </a>
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-5 font-medium lg:flex">
-            <a href="#home" className="hover:text-blue-700">Home</a>
-            <a href="#about" className="hover:text-blue-700">About</a>
-            <a href="#categories" className="hover:text-blue-700">Categories</a>
-            <a href="#venue" className="hover:text-blue-700">Venue</a>
-            <a href="/admin/login" className="text-gray-500 hover:text-blue-700">
+            <a href="#home" className="hover:text-blue-700">
+              Home
+            </a>
+            <a href="#about" className="hover:text-blue-700">
+              About
+            </a>
+            <a href="#categories" className="hover:text-blue-700">
+              Categories
+            </a>
+            <a href="#venue" className="hover:text-blue-700">
+              Venue
+            </a>
+            <a
+              href="/admin/login"
+              className="text-gray-500 hover:text-blue-700"
+            >
               Admin
             </a>
           </div>
@@ -48,68 +59,87 @@ export default function Home() {
           </div>
 
           {/* Mobile and Tablet Navigation */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
 
+            {/* School Registration - Always Visible */}
             <a
-              href="/register"
-              className="rounded-full bg-orange-500 px-3 py-2 text-xs font-bold text-white shadow hover:bg-orange-600 sm:px-4 sm:text-sm"
+              href="/school-admin/login"
+              className="whitespace-nowrap rounded-full border-2 border-blue-700 px-2 py-2 text-[9px] font-bold text-blue-800 transition hover:bg-blue-50 sm:px-3 sm:text-xs"
             >
-              Register
+              School Registration
             </a>
 
+            {/* Register Now - Always Visible */}
+            <a
+              href="/register"
+              className="whitespace-nowrap rounded-full bg-orange-500 px-2.5 py-2 text-[10px] font-bold text-white shadow transition hover:bg-orange-600 sm:px-4 sm:text-sm"
+            >
+              Register Now
+            </a>
+
+            {/* Other Navigation Options - Hamburger Dropdown */}
             <details className="group relative">
+
               <summary
                 aria-label="Toggle navigation menu"
-                className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border-2 border-blue-700 text-2xl font-bold leading-none text-blue-800 hover:bg-blue-50 [&::-webkit-details-marker]:hidden"
+                className="flex h-10 w-10 shrink-0 cursor-pointer list-none items-center justify-center rounded-lg border-2 border-blue-700 text-2xl font-bold leading-none text-blue-800 transition hover:bg-blue-50 [&::-webkit-details-marker]:hidden"
               >
-                <span className="group-open:hidden">☰</span>
-                <span className="hidden group-open:inline">×</span>
+                <span className="group-open:hidden">
+                  ☰
+                </span>
+
+                <span className="hidden group-open:inline">
+                  ×
+                </span>
               </summary>
 
-              <div className="absolute right-0 top-12 z-[60] w-[min(85vw,320px)] rounded-xl border border-gray-200 bg-white p-5 shadow-2xl">
-                <div className="flex flex-col gap-3 font-semibold text-gray-800">
+              <div className="absolute right-0 top-12 z-[60] w-[min(85vw,300px)] rounded-xl border border-gray-200 bg-white p-4 shadow-2xl sm:p-5">
 
-                  <a href="#home" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                <div className="flex flex-col gap-2 font-semibold text-gray-800">
+
+                  <a
+                    href="#home"
+                    className="rounded-lg p-3 transition hover:bg-blue-50 hover:text-blue-700"
+                  >
                     Home
                   </a>
 
-                  <a href="#about" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                  <a
+                    href="#about"
+                    className="rounded-lg p-3 transition hover:bg-blue-50 hover:text-blue-700"
+                  >
                     About
                   </a>
 
-                  <a href="#categories" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                  <a
+                    href="#categories"
+                    className="rounded-lg p-3 transition hover:bg-blue-50 hover:text-blue-700"
+                  >
                     Categories
                   </a>
 
-                  <a href="#venue" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                  <a
+                    href="#venue"
+                    className="rounded-lg p-3 transition hover:bg-blue-50 hover:text-blue-700"
+                  >
                     Venue
-                  </a>
-
-                  <a href="/admin/login" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
-                    Admin
                   </a>
 
                   <hr />
 
                   <a
-                    href="/school-admin/login"
-                    className="rounded-lg border-2 border-blue-700 px-4 py-3 text-center text-blue-800 hover:bg-blue-50"
+                    href="/admin/login"
+                    className="rounded-lg p-3 text-gray-600 transition hover:bg-blue-50 hover:text-blue-700"
                   >
-                    School Registration
-                  </a>
-
-                  <a
-                    href="/register"
-                    className="rounded-lg bg-orange-500 px-4 py-3 text-center text-white hover:bg-orange-600"
-                  >
-                    Register Now
+                    Admin
                   </a>
 
                 </div>
               </div>
-            </details>
 
+            </details>
           </div>
+
         </div>
       </nav>
 
@@ -129,7 +159,9 @@ export default function Home() {
 
           <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-7xl">
             MARATHON
-            <span className="mt-2 block text-orange-400">2027</span>
+            <span className="mt-2 block text-orange-400">
+              2027
+            </span>
           </h2>
 
           <p className="mt-6 text-xl font-semibold sm:text-2xl md:text-3xl">
@@ -145,21 +177,27 @@ export default function Home() {
           <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-              <p className="text-sm text-blue-100">EVENT DATE</p>
+              <p className="text-sm text-blue-100">
+                EVENT DATE
+              </p>
               <p className="mt-2 text-lg font-bold sm:text-xl">
                 09 January 2027
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-              <p className="text-sm text-blue-100">REPORTING TIME</p>
+              <p className="text-sm text-blue-100">
+                REPORTING TIME
+              </p>
               <p className="mt-2 text-lg font-bold sm:text-xl">
                 5:30 AM
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-              <p className="text-sm text-blue-100">LOCATION</p>
+              <p className="text-sm text-blue-100">
+                LOCATION
+              </p>
               <p className="mt-2 text-lg font-bold sm:text-xl">
                 Satchiyapuram
               </p>
@@ -203,7 +241,9 @@ export default function Home() {
             </p>
 
             <div className="mt-7 rounded-xl border-l-4 border-orange-500 bg-orange-50 p-5">
-              <p className="font-bold text-gray-900">Eligibility</p>
+              <p className="font-bold text-gray-900">
+                Eligibility
+              </p>
               <p className="mt-1 text-gray-600">
                 Participants from Sivakasi only.
               </p>
@@ -211,7 +251,9 @@ export default function Home() {
           </div>
 
           <div className="rounded-3xl bg-gradient-to-br from-orange-100 to-blue-100 p-8 text-center sm:p-10">
-            <div className="text-7xl">🏃‍♂️</div>
+            <div className="text-7xl">
+              🏃‍♂️
+            </div>
 
             <h3 className="mt-6 text-2xl font-extrabold text-blue-900">
               RUN TOGETHER
@@ -226,7 +268,10 @@ export default function Home() {
       </section>
 
       {/* Categories - Loaded from Neon Database */}
-      <section id="categories" className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-20">
+      <section
+        id="categories"
+        className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-20"
+      >
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-12 text-center">
@@ -249,7 +294,10 @@ export default function Home() {
       </section>
 
       {/* Venue Section */}
-      <section id="venue" className="px-4 py-14 sm:px-6 sm:py-20">
+      <section
+        id="venue"
+        className="px-4 py-14 sm:px-6 sm:py-20"
+      >
         <div className="mx-auto max-w-5xl text-center">
 
           <p className="font-bold uppercase tracking-widest text-orange-500">
@@ -262,7 +310,9 @@ export default function Home() {
 
           <div className="mt-8 rounded-3xl border bg-white p-5 shadow-sm sm:p-8">
 
-            <div className="text-5xl">📍</div>
+            <div className="text-5xl">
+              📍
+            </div>
 
             <h3 className="mt-4 text-xl font-bold">
               SCMS Girls Higher Secondary School
@@ -322,19 +372,31 @@ export default function Home() {
         {/* Administration Links */}
         <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm sm:gap-6">
 
-          <a href="/admin/login" className="hover:text-orange-400">
+          <a
+            href="/admin/login"
+            className="hover:text-orange-400"
+          >
             Admin
           </a>
 
-          <a href="/school-admin/upload" className="hover:text-orange-400">
+          <a
+            href="/school-admin/upload"
+            className="hover:text-orange-400"
+          >
             School Admin - Upload
           </a>
 
-          <a href="/school-admin/students" className="hover:text-orange-400">
+          <a
+            href="/school-admin/students"
+            className="hover:text-orange-400"
+          >
             Registered Students
           </a>
 
-          <a href="/school-admin/manage-schools" className="hover:text-orange-400">
+          <a
+            href="/school-admin/manage-schools"
+            className="hover:text-orange-400"
+          >
             School Management
           </a>
 

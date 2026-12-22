@@ -25,7 +25,7 @@ export default function Home() {
             <a href="#about" className="hover:text-blue-700">About</a>
             <a href="#categories" className="hover:text-blue-700">Categories</a>
             <a href="#venue" className="hover:text-blue-700">Venue</a>
-            <a href="/admin/dashboard" className="text-gray-500 hover:text-blue-700">
+            <a href="/admin/login" className="text-gray-500 hover:text-blue-700">
               Admin
             </a>
           </div>
@@ -85,7 +85,7 @@ export default function Home() {
                     Venue
                   </a>
 
-                  <a href="/admin/dashboard" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
+                  <a href="/admin/login" className="rounded-lg p-3 hover:bg-blue-50 hover:text-blue-700">
                     Admin
                   </a>
 
@@ -322,8 +322,8 @@ export default function Home() {
         {/* Administration Links */}
         <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm sm:gap-6">
 
-          <a href="/admin/dashboard" className="hover:text-orange-400">
-            Main Admin Dashboard
+          <a href="/admin/login" className="hover:text-orange-400">
+            Admin
           </a>
 
           <a href="/school-admin/upload" className="hover:text-orange-400">

@@ -1,9 +1,21 @@
 
 import { connection } from "next/server";
 import { sql } from "@/lib/db";
+import { verifyMainAdminSession } from "@/lib/admin-auth";
 
 export async function GET() {
   try {
+    const authenticated = await verifyMainAdminSession();
+
+if (!authenticated) {
+  return Response.json(
+    {
+      success: false,
+      message: "Unauthorised. Please login as Main Admin."
+    },
+    { status: 401 }
+  );
+}
     await connection();
 
     const [

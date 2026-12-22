@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       password,
     } = body;
 
-    // Validate required fields
+    // 1. Validate required fields
     if (
       !name ||
       !username ||
@@ -30,11 +30,15 @@ export async function POST(request: Request) {
       !password
     ) {
       return Response.json(
-        { success: false, message: "Please fill in all required fields." },
+        {
+          success: false,
+          message: "Please fill in all required fields.",
+        },
         { status: 400 }
       );
     }
 
+    // 2. Clean input values
     const participantName = String(name).trim();
     const participantUsername = String(username).trim().toLowerCase();
     const participantEmail = String(email).trim().toLowerCase();
@@ -44,6 +48,7 @@ export async function POST(request: Request) {
     const selectedTshirtSize = String(tshirtSize);
     const participantPassword = String(password);
 
+    // 3. Validate name
     if (participantName.length > 150) {
       return Response.json(
         { success: false, message: "Name is too long." },
@@ -51,40 +56,56 @@ export async function POST(request: Request) {
       );
     }
 
+    // 4. Validate username
     if (!/^[a-z0-9_]{4,30}$/.test(participantUsername)) {
       return Response.json(
         {
           success: false,
-          message: "Username must be 4–30 characters using letters, numbers or underscores.",
+          message:
+            "Username must be 4–30 characters using letters, numbers or underscores.",
         },
         { status: 400 }
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(participantEmail) ||
-        participantEmail.length > 200) {
+    // 5. Validate email
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(participantEmail) ||
+      participantEmail.length > 200
+    ) {
       return Response.json(
         { success: false, message: "Enter a valid email address." },
         { status: 400 }
       );
     }
 
+    // 6. Validate mobile number
     if (!/^[6-9][0-9]{9}$/.test(participantMobile)) {
       return Response.json(
-        { success: false, message: "Enter a valid 10-digit mobile number." },
+        {
+          success: false,
+          message: "Enter a valid 10-digit mobile number.",
+        },
         { status: 400 }
       );
     }
 
-    if (!Number.isInteger(participantAge) ||
-        participantAge < 18 ||
-        participantAge > 100) {
+    // 7. Validate age
+    if (
+      !Number.isInteger(participantAge) ||
+      participantAge < 18 ||
+      participantAge > 100
+    ) {
       return Response.json(
-        { success: false, message: "Age must be between 18 and 100." },
+        {
+          success: false,
+          message: "Age must be between 18 and 100.",
+        },
         { status: 400 }
       );
     }
 
+    // 8. Validate T-shirt size
     if (!["M", "L", "XL", "XXL"].includes(selectedTshirtSize)) {
       return Response.json(
         { success: false, message: "Select a valid T-shirt size." },
@@ -92,14 +113,18 @@ export async function POST(request: Request) {
       );
     }
 
+    // 9. Validate password
     if (participantPassword.length < 8) {
       return Response.json(
-        { success: false, message: "Password must contain at least 8 characters." },
+        {
+          success: false,
+          message: "Password must contain at least 8 characters.",
+        },
         { status: 400 }
       );
     }
 
-    // Verify that the selected category is an adult category
+    // 10. Verify selected adult race category
     const categoryResult = await sql`
       SELECT category_id, category_name
       FROM race_categories
@@ -110,25 +135,28 @@ export async function POST(request: Request) {
 
     if (categoryResult.length === 0) {
       return Response.json(
-        { success: false, message: "Invalid adult registration category." },
+        {
+          success: false,
+          message: "Invalid adult registration category.",
+        },
         { status: 400 }
       );
     }
 
     const category = categoryResult[0];
 
-    const gender = category.category_name === "Men"
-      ? "Male"
-      : "Female";
+    // Gender is determined by the selected race category
+    const gender =
+      category.category_name === "Men" ? "Male" : "Female";
 
-    // Hash password before storing it
+    // 11. Hash password
     const passwordHash = await bcrypt.hash(participantPassword, 12);
 
-    // Generate a unique registration ID
+    // 12. Generate registration ID
     const registrationId =
       `SM2027-${randomUUID().slice(0, 8).toUpperCase()}`;
 
-    // Create account and participant registration together
+    // 13. Create account and participant together
     const result = await sql`
       WITH new_account AS (
         INSERT INTO participant_accounts (
@@ -174,18 +202,20 @@ export async function POST(request: Request) {
           'PENDING',
           'PENDING'
         FROM new_account
-        RETURNING registration_id
+        RETURNING participant_id, registration_id
       )
-      SELECT registration_id
+      SELECT participant_id, registration_id
       FROM new_participant;
     `;
 
+    // 14. Return participant ID and registration ID
     return Response.json(
       {
         success: true,
-        message: "Account and registration created successfully.",
+        message: "Account created successfully. Continue to payment.",
+        participantId: String(result[0].participant_id),
         registrationId: result[0].registration_id,
-        paymentStatus: "PENDING"
+        paymentStatus: "PENDING",
       },
       { status: 201 }
     );
@@ -195,11 +225,13 @@ export async function POST(request: Request) {
 
     const dbError = error as { code?: string };
 
+    // Duplicate username, email or mobile
     if (dbError.code === "23505") {
       return Response.json(
         {
           success: false,
-          message: "This username, email address or mobile number is already registered."
+          message:
+            "This username, email address or mobile number is already registered.",
         },
         { status: 409 }
       );
@@ -208,7 +240,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         success: false,
-        message: "Unable to complete registration. Please try again."
+        message: "Unable to complete registration. Please try again.",
       },
       { status: 500 }
     );
